@@ -1,0 +1,40 @@
+name: ViCore conformance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: xulytiengviet/CVNSS4.0
+          ref: 5777eed2203d5b99e84a5557aa49c7f45db5ceac
+          path: upstream/cvnss
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: xulytiengviet/TinyKk
+          ref: 89b174cf7da187b4b1b031473b67da99dc889e44
+          path: upstream/tinykk
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test test/core.test.cjs
+        env:
+          CVNSS_CONVERTER: upstream/cvnss/assets/cvnss-converter.js
+          VICORE_REGISTRY: upstream/tinykk/specs/shared-library.v1.json
+      - run: python -B python/features.py upstream/tinykk "Hòa" "AI" "tiếng"
+      - run: python -B upstream/tinykk/scripts/verify_shared_library.py
