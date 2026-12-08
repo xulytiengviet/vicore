@@ -1,30 +1,26 @@
-# ViCore — Vietnamese Core Integration SDK v0.1.0
+# ViCore — lean integration SDK v0.2.0
 
-**Long Ngo · MIT for new ViCore source · Research preview**
+Long Ngo · MIT (new ViCore code) · research preview.
 
-Đóng băng cấu trúc ngôn ngữ, không đóng băng năng lực học của AI. ViCore is the integration/services layer (L4) of the [published five-layer CVNSS4.0 architecture](https://xulytiengviet.github.io/CVNSS4.0/). CQN, CVN and KHD retain their published roles; CVNSS4.0 is used in parallel with Quốc ngữ, not a replacement. The original authors are Kiều Trường Lâm and Trần Tư Bình; the public site identifies certificate 1850/2020/QTG (25/03/2020). Copyright registration is not scientific validation.
+**Đóng băng cấu trúc ngôn ngữ, không đóng băng năng lực học của AI.**
+[CVNSS4.0 publication](https://xulytiengviet.github.io/CVNSS4.0/) · [49-project registry](https://github.com/xulytiengviet/TinyKk/blob/main/docs/SHARED-LIBRARY.md)
 
-## Reuse, not duplication
-- CVNSS4.0 owns the original converter/rules; use exact pinned public source (or authorized byte-identical local file).
-- TinyKk owns frozen structured feature ABI 2 and shared discovery registry. Cơm distributes data/features; Vcorplus supplies corpus; ViNano trains; KiFa ranks candidates; B27/Trit supply arithmetic/codec; compiler and runtime remain separate.
-- ViCore offers a local JS SDK, CLI, raw text envelope, reverse candidate inspection and Python feature bridge. No automatic model loading, network calls, runtime installation or teacher training.
-- [Pinned contract](specs/integration.v1.json) · [Shared library](https://github.com/xulytiengviet/TinyKk/blob/main/docs/SHARED-LIBRARY.md).
+ViCore integrates the published five-layer architecture without copying algorithms or rule tables. CQN remains the original/display form; CVNSS4.0 is parallel, not a replacement. Original authors Kiều Trường Lâm and Trần Tư Bình retain their rights; upstream licenses apply.
 
-## Quick start (Node 22+, Python 3.12 for features)
-Clone ViCore and checkout the exact dependencies locally (commands from ViCore root):
+## Quick start (Git, Node 22+, Python 3.12)
 ```sh
-git clone https://github.com/xulytiengviet/CVNSS4.0.git upstream/cvnss
-git -C upstream/cvnss checkout f20c1df6258a892e1761caea4b887dd68cff8938
-git clone https://github.com/xulytiengviet/TinyKk.git upstream/tinykk
-git -C upstream/tinykk checkout 3df024c30e4add54f5aefddae32d14ef8875352a
+node scripts/sync.cjs
 node cli.cjs convert upstream/cvnss/assets/cvnss-converter.js cqn "Tôi yêu tiếng Việt"
 node cli.cjs inspect upstream/cvnss/assets/cvnss-converter.js cvss es
 node cli.cjs registry upstream/tinykk/specs/shared-library.v1.json
 python -B python/features.py upstream/tinykk "Hòa" "AI" "tiếng"
+python -B scripts/audit.py --guard
 ```
-Use only trusted checkouts. The converter is not redistributed by ViCore. Local input is preserved byte-for-byte as a valid Unicode string; converted output may normalize. Reverse canonical selection is not unique; candidates and raw spans accompany it. Unknowns remain explicit. Token IDs, phonemes, weight packing and native ABIs are separate; no implicit cross-loading. CI tests exact dependencies on Windows/Linux/macOS; see Actions for real evidence.
+Only the explicit sync command fetches sources. It takes both revision pins and sparse file lists from [one contract](specs/integration.v1.json); repeated runs reuse clean pinned checkouts. No global Git config changes, no auto-install, no weights/corpus downloads, no source copied into ViCore Git. Git may transfer additional pack objects; sparse checkout limits working-tree files, not network bytes. Existing mismatched or modified checkouts are rejected, never overwritten.
 
-## Expansion
-Future adapters: KiFa candidate ranking, Vcorplus/Cơm data manifests, G2P speech, ViNano model export, KokaKola/Native FFI, ESP32 deployment. Register each capability with a pinned commit, license, input/output schema and conformance tests before activation. No blanket runtime compatibility claim.
-
-For Windows, configure `git config --global core.autocrlf false` before cloning the pinned upstreams, or use `git -c core.autocrlf=false clone ...`; do not normalize or edit audited source files. Registry v1.1.0 contains 49 projects including ViCore; pinned snapshot is verified locally.
+## Source ownership and hygiene
+See the contract for canonical capability owners and known identical upstream blobs. CI rejects tracked upstream/vendor/cache directories, known copied core blobs, exact duplicate source files and a 64 KiB tracked source/JSON budget. This is an exact-byte guard, not semantic clone detection. Scan local repositories without modifying them:
+```sh
+python -B scripts/audit.py ../CVNSS4.0 ../TinyKk ../com ../vinano
+```
+The scan uses committed Git trees, source/JSON extensions and a 256-byte minimum. It reports duplicates, not automatic deletion candidates. Offline distribution mirrors need pinned provenance and conformance, not independent edits. Existing external repos are unchanged; adapters not yet implemented stay discovery-only. Raw text, candidate ambiguity, Unicode offsets and frozen ABI 2 remain intact. Token/weight/phoneme/native formats are distinct. See [Actions](https://github.com/xulytiengviet/vicore/actions) for test evidence.

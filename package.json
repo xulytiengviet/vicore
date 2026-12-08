@@ -1,6 +1,6 @@
 {
   "name": "vicore",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "CVNSS4.0 local integration SDK",
   "main": "src/index.cjs",
@@ -8,7 +8,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test/core.test.cjs"
+    "test": "node --test test/core.test.cjs",
+    "sync": "node scripts/sync.cjs",
+    "audit": "python -B scripts/audit.py --guard"
   },
   "license": "MIT"
 }
