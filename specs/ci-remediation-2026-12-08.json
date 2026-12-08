@@ -1,0 +1,257 @@
+{
+  "schema": "vicore.ci-remediation/1",
+  "observed_on": "2026-12-08",
+  "scope": "Snapshot of nine requested repositories; job-specific evidence, not certification of interoperability. Pending means no completed result observed. Original failures preserved; no test exemptions. Do not treat this snapshot as live.",
+  "records": [
+    {
+      "repo": "Bilakey",
+      "branch": "main",
+      "original_runs": [
+        41003128633,
+        41003128583
+      ],
+      "changes": [
+        {
+          "sha": "0b0e29d4da9bfe01da9141cd9d83a0c41d93bc32",
+          "scope": "MSVC /utf-8 for native CVNSS test target"
+        },
+        {
+          "sha": "5401378e87fd1dec2d489efd385513b0fc142bc4",
+          "scope": "optimized iOS Release tests, unchanged thresholds"
+        }
+      ],
+      "evidence": [
+        {
+          "run": 48015308900,
+          "scope": "native CTest x64 and ARM64",
+          "conclusion": "success",
+          "qualification": "both jobs only; packaging/release not complete",
+          "url": "https://github.com/xulytiengviet/Bilakey/actions/runs/48015308900"
+        },
+        {
+          "run": 48015406442,
+          "scope": "engine rules and iOS",
+          "conclusion": "pending",
+          "url": "https://github.com/xulytiengviet/Bilakey/actions/runs/48015406442"
+        }
+      ],
+      "status": "partial_pass",
+      "blocker": "iOS latency and installer packaging not yet confirmed"
+    },
+    {
+      "repo": "nhdl",
+      "branch": "master",
+      "original_runs": [
+        47967625095
+      ],
+      "changes": [],
+      "evidence": [
+        {
+          "run": 47967624634,
+          "scope": "NHDL verify and publish",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/nhdl/actions/runs/47967624634"
+        },
+        {
+          "run": 47967624457,
+          "scope": "six hardware effects",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/nhdl/actions/runs/47967624457"
+        },
+        {
+          "run": 47967625095,
+          "scope": "inherited full GHDL build/package pipeline",
+          "conclusion": "startup_failure",
+          "url": "https://github.com/xulytiengviet/nhdl/actions/runs/47967625095"
+        }
+      ],
+      "status": "partial_pass",
+      "blocker": "no jobs/logs for inherited startup failure; workflow validation annotations unavailable; physical FPGA unverified"
+    },
+    {
+      "repo": "B27-PQC-128",
+      "branch": "main",
+      "original_runs": [
+        47772677350
+      ],
+      "changes": [
+        {
+          "sha": "e98faac59816fa6c8194dffec5c6ba9fb5b96114",
+          "scope": "rusqlite 0.41.0 bundled SQLite security upgrade"
+        }
+      ],
+      "evidence": [
+        {
+          "run": 48015288507,
+          "scope": "Rust CI including dependency audit, ACVP, Lean and three OS",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/B27-PQC-128/actions/runs/48015288507"
+        }
+      ],
+      "status": "scoped_pass",
+      "blocker": "not an independent security certification; lockfile regenerated in CI"
+    },
+    {
+      "repo": "homeai",
+      "branch": "main",
+      "original_runs": [
+        46573850990
+      ],
+      "changes": [],
+      "evidence": [
+        {
+          "run": 46573850990,
+          "scope": "verify job",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/homeai/actions/runs/46573850990"
+        },
+        {
+          "run": 46573850990,
+          "scope": "Pages deploy",
+          "conclusion": "failure",
+          "url": "https://github.com/xulytiengviet/homeai/actions/runs/46573850990"
+        }
+      ],
+      "status": "configuration_blocked",
+      "blocker": "has_pages=false; owner must enable Settings > Pages > GitHub Actions; current connector cannot change this setting"
+    },
+    {
+      "repo": "speech2action",
+      "branch": "main",
+      "original_runs": [
+        47891244896
+      ],
+      "changes": [
+        {
+          "sha": "016ada05df67a0ecf3b211017f76503799cb04cf",
+          "scope": "headless PulseAudio null sink; push trigger; unchanged integration assertions"
+        }
+      ],
+      "evidence": [
+        {
+          "run": 48015294738,
+          "scope": "ordinary CI",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/speech2action/actions/runs/48015294738"
+        },
+        {
+          "run": 48015294795,
+          "scope": "integration Python 3.10–3.13",
+          "conclusion": "pending",
+          "url": "https://github.com/xulytiengviet/speech2action/actions/runs/48015294795"
+        }
+      ],
+      "status": "partial_pass",
+      "blocker": "integration tests not complete; real audio hardware not tested"
+    },
+    {
+      "repo": "Bila-llvm",
+      "branch": "main",
+      "original_runs": [
+        48005901288
+      ],
+      "changes": [
+        {
+          "sha": "1443d64ee8f02bd45cbc9a78b9a54fb1833572d6",
+          "scope": "run existing Bila CVNSS CI on every main push"
+        }
+      ],
+      "evidence": [
+        {
+          "run": 48015401381,
+          "scope": "Lite build, IR and size gate",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/Bila-llvm/actions/runs/48015401381"
+        },
+        {
+          "run": 48005901288,
+          "scope": "upstream LLVM-only Scorecard",
+          "conclusion": "skipped",
+          "url": "https://github.com/xulytiengviet/Bila-llvm/actions/runs/48005901288"
+        }
+      ],
+      "status": "scoped_pass",
+      "blocker": "upstream-only Scorecard not a fork security audit; full LLVM build not certified"
+    },
+    {
+      "repo": "chukhongdau",
+      "branch": "main",
+      "original_runs": [
+        45132238979
+      ],
+      "changes": [
+        {
+          "sha": "2fdc5fd331fe533cb835e7d793a94faf1ee5c21b",
+          "scope": "macOS 15 ARM and Intel runner labels; 45-minute timeout"
+        }
+      ],
+      "evidence": [
+        {
+          "run": 45132238920,
+          "scope": "prior ordinary CI",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/chukhongdau/actions/runs/45132238920"
+        },
+        {
+          "run": 48015301839,
+          "scope": "desktop four-platform packaging",
+          "conclusion": "pending",
+          "url": "https://github.com/xulytiengviet/chukhongdau/actions/runs/48015301839"
+        }
+      ],
+      "status": "partial_pass",
+      "blocker": "prior macOS cancellation cause not proven; new packaging unverified"
+    },
+    {
+      "repo": "kokakola",
+      "branch": "dev and kk/v0.2",
+      "original_runs": [],
+      "changes": [
+        {
+          "sha": "4ee9cfc19244deadd45f2615f2783431b7bd4a59",
+          "scope": "dev pinned converter/vocabulary CI"
+        },
+        {
+          "sha": "818bb8b6ffb533e68b07affc4a3a590ee46555fe",
+          "scope": "kk/v0.2 vocabulary, dataset and host bigram smoke CI"
+        }
+      ],
+      "evidence": [
+        {
+          "run": 48015534290,
+          "scope": "dev vocabulary",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/kokakola/actions/runs/48015534290"
+        },
+        {
+          "run": 48015535289,
+          "scope": "kk/v0.2 reference host tests",
+          "conclusion": "pending",
+          "url": "https://github.com/xulytiengviet/kokakola/actions/runs/48015535289"
+        },
+        {
+          "run": 48015534356,
+          "scope": "upstream compiler matrix dev",
+          "conclusion": "pending",
+          "url": "https://github.com/xulytiengviet/kokakola/actions/runs/48015534356"
+        }
+      ],
+      "status": "partial_pass",
+      "blocker": "native Haskell compiler, host AI branch and full matrix not yet validated"
+    },
+    {
+      "repo": "underthesea",
+      "branch": "main",
+      "original_runs": [],
+      "changes": [
+        {
+          "sha": "d8ea59f5e21a7e9a894b1ffcadaaa688644325e6",
+          "scope": "existing core test workflow triggered by main push and manual dispatch"
+        }
+      ],
+      "evidence": [],
+      "status": "no_run_observed",
+      "blocker": "fork Actions may require owner enablement; no runs observed after push; exact setting not accessible"
+    }
+  ]
+}
