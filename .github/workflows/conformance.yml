@@ -29,3 +29,8 @@ jobs:
           VICORE_REGISTRY: upstream/tinykk/specs/shared-library.v1.json
       - run: python -B python/features.py upstream/tinykk "Hòa" "AI" "tiếng"
       - run: python -B upstream/tinykk/scripts/verify_shared_library.py
+      - run: npm run test:mcp
+        env:
+          VICORE_OFFLINE: '1'
+          CVNSS_CONVERTER: upstream/cvnss/assets/cvnss-converter.js
+          VICORE_REGISTRY: upstream/tinykk/specs/shared-library.v1.json

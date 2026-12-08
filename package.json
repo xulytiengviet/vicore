@@ -1,8 +1,8 @@
 {
   "name": "vicore",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "CVNSS4.0 local integration SDK",
+  "description": "ViCore reuse-first technology SDK and MCP server",
   "main": "src/index.cjs",
   "engines": {
     "node": ">=22"
@@ -10,7 +10,25 @@
   "scripts": {
     "test": "node --test test/core.test.cjs",
     "sync": "node scripts/sync.cjs",
-    "audit": "python -B scripts/audit.py --guard"
+    "audit": "python -B scripts/audit.py --guard",
+    "mcp": "node mcp/server.cjs",
+    "mcp:http": "node mcp/server.cjs --http",
+    "test:mcp": "node --test test/mcp.test.cjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "bin": {
+    "vicore-mcp": "mcp/server.cjs",
+    "vicore": "cli.cjs"
+  },
+  "files": [
+    "src",
+    "mcp",
+    "specs",
+    "scripts",
+    "python",
+    "cli.cjs",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ]
 }

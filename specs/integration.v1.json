@@ -1,6 +1,6 @@
 {
   "schema": "vicore.integration/1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "principle": "Đóng băng cấu trúc ngôn ngữ, không đóng băng năng lực học của AI.",
   "publication": {
     "url": "https://xulytiengviet.github.io/CVNSS4.0/",

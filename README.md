@@ -1,4 +1,4 @@
-# ViCore — lean integration SDK v0.2.0
+# ViCore — lean integration SDK v0.3.0
 
 Long Ngo · MIT (new ViCore code) · research preview.
 
@@ -24,3 +24,18 @@ See the contract for canonical capability owners and known identical upstream bl
 python -B scripts/audit.py ../CVNSS4.0 ../TinyKk ../com ../vinano
 ```
 The scan uses committed Git trees, source/JSON extensions and a 256-byte minimum. It reports duplicates, not automatic deletion candidates. Offline distribution mirrors need pinned provenance and conformance, not independent edits. Existing external repos are unchanged; adapters not yet implemented stay discovery-only. Raw text, candidate ambiguity, Unicode offsets and frozen ABI 2 remain intact. Token/weight/phoneme/native formats are distinct. See [Actions](https://github.com/xulytiengviet/vicore/actions) for test evidence.
+
+## Agent SDK / MCP (v0.3)
+[AGENTS.md](AGENTS.md) · [Profiles](specs/recipes.json). Seven read-only tools: catalog, project, plan, contract, estimate, convert, inspect. Plans are proposals, not automated build or compatibility proof.
+
+Install from this repository (Node 22+, Git):
+```sh
+npm install -g git+https://github.com/xulytiengviet/vicore.git
+codex mcp add vicore -- vicore-mcp
+codex mcp list
+```
+Or clone, run node scripts/sync.cjs, and register node with the absolute path to mcp/server.cjs. First startup uses local sources if present; otherwise downloads only two exact pinned public files, verifies registry Git blob and converter SHA-256. Set VICORE_OFFLINE=1 and absolute VICORE_REGISTRY / CVNSS_CONVERTER paths for offline use. No per-tool network calls or automatic repo writes.
+
+HTTP: `vicore-mcp --http` binds localhost:8787/mcp by default. Deploy behind HTTPS for cloud clients, with VICORE_HOST, VICORE_ALLOWED_HOSTS and explicit VICORE_PUBLIC_READONLY=1 (public data only) or VICORE_TOKEN for bearer-auth clients. No OAuth implemented; never expose secrets or private data. Set allowed Origins explicitly if required. Use a reverse proxy for TLS and rate limits. GitHub Pages cannot execute this server. MCP implements a limited stateless JSON-response Streamable HTTP and newline stdio subset for protocol 2025-11-25 / 2025-06-18 / 2025-03-26; no SSE, sessions or newer protocol claim.
+
+For ChatGPT, register the deployed HTTPS /mcp endpoint via Plugins → Add custom MCP server, if available. Dots use supported connected plugins according to account permissions. The skills-only plugin can guide reuse through GitHub even without a hosted MCP endpoint. It does not magically register or run the server. See docs/PLUGIN.md.

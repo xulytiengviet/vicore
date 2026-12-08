@@ -11,7 +11,9 @@ function input(s,max=16384){check(typeof s==='string' && s.length<=max && s.isWe
 function mode(m){check(MODES.has(m),'unknown source mode');return m;}
 function plain(x){return JSON.parse(JSON.stringify(x));}
 function loadCore(path){
-  const bytes=fs.readFileSync(path);
+  return loadCoreBytes(fs.readFileSync(path));
+}
+function loadCoreBytes(bytes){
   check(digest(bytes)===C.converter.sha256,'converter SHA-256 mismatch');
   // Execute only the exact trusted, pinned upstream bytes. vm is not a security sandbox.
   const ctx={module:{exports:{}}};
@@ -46,9 +48,11 @@ function loadCore(path){
   return Object.freeze({convert,inspect,audit:()=>plain(audit),selfTest:()=>plain(t),contract:()=>plain(C)});
 }
 function loadRegistry(path){
-  const b=fs.readFileSync(path);
+  return loadRegistryBytes(fs.readFileSync(path));
+}
+function loadRegistryBytes(b){
   check(blob(b)===C.tinykk.registry_blob,'registry blob mismatch');
   const j=JSON.parse(b.toString('utf8'));check(j.schema==='cvnss.shared-library/1'&&Array.isArray(j.projects),'registry schema');
   return j;
 }
-module.exports={loadCore,loadRegistry,contract:()=>plain(C)};
+module.exports={loadCore,loadRegistry,loadCoreBytes,loadRegistryBytes,contract:()=>plain(C)};

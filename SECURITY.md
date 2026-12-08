@@ -1,0 +1,2 @@
+# Security
+Read-only MCP only: no shell, GitHub writes, arbitrary file paths or external request URLs exposed as tools. Verify pinned source bytes. Node vm is not a security sandbox. HTTP localhost by default; remote deployment requires TLS, host allowlist, origin policy and rate limiting; no OAuth in this release. Do not send private input to public servers. Report vulnerabilities via maintainer's GitHub security reporting mechanism. Research preview, not a production security certification.

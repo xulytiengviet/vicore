@@ -1,0 +1,88 @@
+{
+  "schema": "vicore.recipes/1",
+  "profiles": {
+    "esp32": {
+      "repos": [
+        "CVNSS4.0",
+        "Student",
+        "kifa",
+        "homeai",
+        "vLLM-ESP32-S3"
+      ],
+      "gates": [
+        "exact chip/board, Flash and measured free SRAM",
+        "tokenizer, packing and native exporter parity",
+        "hardware-in-loop, watchdog, safe actuator policy"
+      ]
+    },
+    "llm": {
+      "repos": [
+        "Vcorplus",
+        "com",
+        "TinyKk",
+        "vinano",
+        "trit-engine"
+      ],
+      "gates": [
+        "data license and split leakage",
+        "model/tokenizer/feature ABI parity",
+        "held-out quality and measured resource use"
+      ]
+    },
+    "speech": {
+      "repos": [
+        "CVNSS4.0",
+        "bila-g2p",
+        "B27-G2P",
+        "Bila-TTS"
+      ],
+      "gates": [
+        "phoneme ABI and dialect",
+        "audio data rights and consent",
+        "measured latency and intelligibility"
+      ]
+    },
+    "fpga": {
+      "repos": [
+        "B27",
+        "bilascript",
+        "nhdl",
+        "CVNSS4.0-CIR",
+        "CIRhub"
+      ],
+      "gates": [
+        "explicit binary encoding of trits",
+        "RTL simulation and synthesis",
+        "timing closure and board verification"
+      ]
+    },
+    "signal": {
+      "repos": [
+        "Biotrit",
+        "CIRhub",
+        "TinyKk",
+        "kifa",
+        "Bila-TTS"
+      ],
+      "gates": [
+        "consent and calibrated acquisition",
+        "real held-out signal data",
+        "DSP latency and abstention"
+      ]
+    },
+    "software": {
+      "repos": [
+        "CVNSS4.0",
+        "TinyKk",
+        "Tokenizer",
+        "TriNet",
+        "kifa"
+      ],
+      "gates": [
+        "source pin and license",
+        "input/output ABI",
+        "regression and duplicate audit"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vicore",
+  "version": "0.3.0",
+  "description": "Reuse-first engineering workflows for the CVNSS4.0 ViCore technology ecosystem.",
+  "author": {
+    "name": "Long Ngo"
+  },
+  "repository": "https://github.com/xulytiengviet/vicore",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ViCore",
+        "shortDescription": "Reuse-first engineering",
+        "longDescription": "Discover canonical ViCore technologies and plan evidence-based software, AI, IoT and hardware projects. Uses connected GitHub or a separately configured ViCore MCP server.",
+        "developerName": "Long Ngo",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Dùng ViCore để thiết kế dự án mới, tái sử dụng mã nguồn đã có và kiểm chứng kết quả."
+      }
+    }
+  }
+}
