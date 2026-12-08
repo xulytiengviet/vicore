@@ -11,19 +11,23 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
+      - name: Preserve exact upstream bytes on every OS
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: xulytiengviet/CVNSS4.0
-          ref: 5777eed2203d5b99e84a5557aa49c7f45db5ceac
+          ref: f20c1df6258a892e1761caea4b887dd68cff8938
           path: upstream/cvnss
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: xulytiengviet/TinyKk
-          ref: 89b174cf7da187b4b1b031473b67da99dc889e44
+          ref: 3df024c30e4add54f5aefddae32d14ef8875352a
           path: upstream/tinykk
           persist-credentials: false
       - uses: actions/setup-node@v4

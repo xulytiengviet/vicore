@@ -14,9 +14,9 @@
 Clone ViCore and checkout the exact dependencies locally (commands from ViCore root):
 ```sh
 git clone https://github.com/xulytiengviet/CVNSS4.0.git upstream/cvnss
-git -C upstream/cvnss checkout 5777eed2203d5b99e84a5557aa49c7f45db5ceac
+git -C upstream/cvnss checkout f20c1df6258a892e1761caea4b887dd68cff8938
 git clone https://github.com/xulytiengviet/TinyKk.git upstream/tinykk
-git -C upstream/tinykk checkout 89b174cf7da187b4b1b031473b67da99dc889e44
+git -C upstream/tinykk checkout 3df024c30e4add54f5aefddae32d14ef8875352a
 node cli.cjs convert upstream/cvnss/assets/cvnss-converter.js cqn "Tôi yêu tiếng Việt"
 node cli.cjs inspect upstream/cvnss/assets/cvnss-converter.js cvss es
 node cli.cjs registry upstream/tinykk/specs/shared-library.v1.json
@@ -26,3 +26,5 @@ Use only trusted checkouts. The converter is not redistributed by ViCore. Local 
 
 ## Expansion
 Future adapters: KiFa candidate ranking, Vcorplus/Cơm data manifests, G2P speech, ViNano model export, KokaKola/Native FFI, ESP32 deployment. Register each capability with a pinned commit, license, input/output schema and conformance tests before activation. No blanket runtime compatibility claim.
+
+For Windows, configure `git config --global core.autocrlf false` before cloning the pinned upstreams, or use `git -c core.autocrlf=false clone ...`; do not normalize or edit audited source files. Registry v1.1.0 contains 49 projects including ViCore; pinned snapshot is verified locally.

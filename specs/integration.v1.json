@@ -5,8 +5,8 @@
   "publication": {
     "url": "https://xulytiengviet.github.io/CVNSS4.0/",
     "repo": "xulytiengviet/CVNSS4.0",
-    "revision": "5777eed2203d5b99e84a5557aa49c7f45db5ceac",
-    "index_blob": "6a257f3a5c21b5fe5f245aee1b5f604f866e1d19",
+    "revision": "f20c1df6258a892e1761caea4b887dd68cff8938",
+    "index_blob": "185d215bdb22f1abbe5e1c79c49b628c6d326a3d",
     "components": [
       "CQN",
       "CVN",
@@ -42,9 +42,9 @@
   },
   "tinykk": {
     "repo": "xulytiengviet/TinyKk",
-    "revision": "89b174cf7da187b4b1b031473b67da99dc889e44",
+    "revision": "3df024c30e4add54f5aefddae32d14ef8875352a",
     "registry": "specs/shared-library.v1.json",
-    "registry_blob": "d0fff2a7fa35f3f095cc7eff7c385184b4887811",
+    "registry_blob": "997cfb2324d3e647d0c3c2088f6047ce51110577",
     "contract": "specs/unified-ecosystem.v1.json",
     "contract_blob": "b9c379fd5eff8ff7526a27cefa3df75915017f93",
     "feature_abi": {
