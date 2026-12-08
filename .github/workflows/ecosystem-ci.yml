@@ -1,0 +1,38 @@
+name: ViCore ecosystem CI evidence
+on:
+  workflow_dispatch:
+    inputs:
+      strict:
+        description: Fail if any exact-revision workflow evidence is incomplete
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'scripts/ecosystem-ci.cjs'
+      - '.github/workflows/ecosystem-ci.yml'
+      - 'specs/integration.v1.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync.cjs tinykk
+      - run: node scripts/ecosystem-ci.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          STRICT_ECOSYSTEM: ${{ inputs.strict && '1' || '0' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vicore-ecosystem-ci-evidence
+          path: ecosystem-ci-result.json
+          if-no-files-found: warn
