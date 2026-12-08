@@ -18,6 +18,10 @@
         {
           "sha": "5401378e87fd1dec2d489efd385513b0fc142bc4",
           "scope": "optimized iOS Release tests, unchanged thresholds"
+        },
+        {
+          "sha": "45dab4ece90578d3ab8ac272f1f2ed1fdb9898eb",
+          "scope": "fix PowerShell release argument parsing, retain existing release without overwriting"
         }
       ],
       "evidence": [
@@ -33,10 +37,34 @@
           "scope": "engine rules and iOS",
           "conclusion": "pending",
           "url": "https://github.com/xulytiengviet/Bilakey/actions/runs/48015406442"
+        },
+        {
+          "run": 48015308900,
+          "scope": "package x64/ARM64 installers",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/Bilakey/actions/runs/48015308900"
+        },
+        {
+          "run": 48015308900,
+          "scope": "release publishing",
+          "conclusion": "failure",
+          "url": "https://github.com/xulytiengviet/Bilakey/actions/runs/48015308900"
+        },
+        {
+          "run": 48015941164,
+          "scope": "new Windows CI after release syntax fix",
+          "conclusion": "pending",
+          "url": "https://github.com/xulytiengviet/Bilakey/actions/runs/48015941164"
+        },
+        {
+          "run": 48015941123,
+          "scope": "new engine rules and iOS",
+          "conclusion": "pending",
+          "url": "https://github.com/xulytiengviet/Bilakey/actions/runs/48015941123"
         }
       ],
       "status": "partial_pass",
-      "blocker": "iOS latency and installer packaging not yet confirmed"
+      "blocker": "iOS performance and release publishing after parser fix pending; installers already built in previous run"
     },
     {
       "repo": "nhdl",
@@ -197,10 +225,22 @@
           "scope": "desktop four-platform packaging",
           "conclusion": "pending",
           "url": "https://github.com/xulytiengviet/chukhongdau/actions/runs/48015301839"
+        },
+        {
+          "run": 48015301839,
+          "scope": "Linux and macOS ARM64 packaging jobs",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/chukhongdau/actions/runs/48015301839"
+        },
+        {
+          "run": 48015301778,
+          "scope": "ordinary CI on new commit",
+          "conclusion": "success",
+          "url": "https://github.com/xulytiengviet/chukhongdau/actions/runs/48015301778"
         }
       ],
       "status": "partial_pass",
-      "blocker": "prior macOS cancellation cause not proven; new packaging unverified"
+      "blocker": "Windows and macOS Intel packaging jobs not yet confirmed"
     },
     {
       "repo": "kokakola",
