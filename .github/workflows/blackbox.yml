@@ -1,0 +1,27 @@
+name: ViCore external black-box benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'benchmarks/mcp-blackbox.cjs'
+      - '.github/workflows/blackbox.yml'
+permissions:
+  contents: read
+jobs:
+  external:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node benchmarks/mcp-blackbox.cjs https://vicore-mcp.onrender.com/mcp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vicore-blackbox-result
+          path: benchmark-result.json
+          if-no-files-found: warn
